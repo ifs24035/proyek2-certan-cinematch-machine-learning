@@ -1,4 +1,5 @@
 import html
+import os
 import gradio as gr
 from model_ai import CineMatchAI
 
@@ -713,4 +714,5 @@ with gr.Blocks(title="CineMatch — Sistem Rekomendasi Film") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch()
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(server_name="0.0.0.0", server_port=port)
