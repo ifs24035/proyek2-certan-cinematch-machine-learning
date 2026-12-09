@@ -1,21 +1,24 @@
-# 🎬 CineMatch — Sistem Rekomendasi Film
+---
+title: CineMatch Movie Recommender
+emoji: 🎬
+colorFrom: yellow
+colorTo: gray
+sdk: gradio
+app_file: app.py
+pinned: false
+---
 
-**CineMatch** adalah aplikasi web sistem rekomendasi film berbasis *Machine Learning* yang menggunakan pendekatan **Content-Based Filtering** untuk menyarankan film baru berdasarkan kemiripan atribut konten (genre, kata kunci, dan sinopsis).
+# 🎬 CineMatch — Sistem Rekomendasi Film (Gradio)
 
-## Metode & Algoritma
-1. **Text Preprocessing:** Pembersihan metadata film (parsing JSON *genres* & *keywords*, penggabungan teks, *lowercasing*, dan penghapusan *English stopwords*).
-2. **TF-IDF Vectorizer:** Mengubah deskripsi teks setiap film menjadi vektor numerik berbobot (maksimal 5.000 fitur kata).
-3. **Cosine Similarity:** Menghitung tingkat kemiripan antarvektor film pada rentang nilai 0 hingga 1.
+**CineMatch** adalah aplikasi web sistem rekomendasi film berbasis *Machine Learning* dengan pendekatan **Content-Based Filtering** yang dibangun menggunakan arsitektur berorientasi objek (**Class Python `CineMatchAI`**) dan antarmuka **Gradio**.
 
-## Struktur Proyek
-```text
-cinematch-project/
-├── data/
-│   └── tmdb_5000_movies.csv      # Dataset sumber dari Kaggle
-├── artifacts/
-│   ├── movies_clean.pkl          # Dataset 2.000 film terpopuler yang telah dibersihkan
-│   └── cosine_sim.pkl            # Matriks kemiripan antarfilm (float32)
-├── build_model.py                # Skrip preprocessing & pembuatan model
-├── app.py                        # Aplikasi antarmuka web Streamlit
-├── requirements.txt              # Daftar dependensi Python
-└── README.md                     # Dokumentasi proyek
+## Fitur Utama & Alur Integrasi
+1. **Input dari Dataset:** Memilih judul film dari katalog 2.000 film terpopuler *TMDB 5000 Movie Dataset*.
+2. **Input Langsung (Teks Bebas):** Mengetikkan kata kunci genre, tema, atau sinopsis cerita (mendukung Bahasa Indonesia maupun Inggris).
+3. **Inferensi AI (`model_ai.py`):** Pembobotan teks menggunakan **TF-IDF Vectorizer** (5.000 fitur kata) dan perhitungan kemiripan menggunakan **Cosine Similarity**.
+4. **Transparansi & Terjemahan:** Menampilkan persentase skor kemiripan secara terbuka serta terjemahan sinopsis otomatis ke Bahasa Indonesia.
+
+## Cara Menjalankan di Lokal (Windows CMD)
+1. Aktifkan *virtual environment*:
+   ```cmd
+   venv\Scripts\activate.bat

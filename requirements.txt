@@ -29,7 +29,6 @@ rpds-py==2026.9.1
 scikit-learn==1.9.1
 scipy==1.18.1
 starlette==1.10.0
-streamlit==1.68.0
 threadpoolctl==3.8.0
 typing_extensions==4.16.0
 tzdata==2026.6
@@ -38,3 +37,4 @@ uvicorn==0.56.0
 watchdog==7.1.1
 websockets==17.4
 deep-translator==1.11.4
+gradio==6.33.0

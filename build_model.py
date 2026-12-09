@@ -1,92 +1,33 @@
-import ast
-import os
-import pickle
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+from model_ai import CineMatchAI
 
-# 1. Membaca dataset mentah
-print("Membaca dataset...")
-df = pd.read_csv("data/tmdb_5000_movies.csv")
 
-# 2. Memilih kolom yang dibutuhkan saja
-kolom_dipakai = [
-    "id",
-    "title",
-    "genres",
-    "overview",
-    "keywords",
-    "release_date",
-    "vote_average",
-    "popularity",
-]
-df = df[kolom_dipakai]
+def main():
+    print("1. Inisialisasi kelas CineMatchAI...")
+    ai_model = CineMatchAI(max_movies=2000, max_features=5000)
 
-# 3. Menghapus data kosong dan judul duplikat
-df = df.dropna(subset=["overview", "genres"])
-df = df.drop_duplicates(subset=["title"])
-df["release_date"] = df["release_date"].fillna("Tidak diketahui")
-df["keywords"] = df["keywords"].fillna("[]")
+    print("2. Melakukan preprocessing dataset & training TF-IDF + Cosine Similarity...")
+    ai_model.preprocessing_dan_latih("data/tmdb_5000_movies.csv")
 
-# 4. Mempersempit cakupan: ambil 2.000 film terpopuler & reset indeks
-df = df.sort_values(by="popularity", ascending=False).head(2000)
-df = df.reset_index(drop=True)
+    print("3. Menyimpan seluruh artefak model ke folder artifacts/...")
+    ai_model.simpan_artefak("artifacts")
+    print(f"Selesai! Total {len(ai_model.movies)} film berhasil diproses.\n")
 
-# 5. Fungsi mengekstrak nama dari format JSON dataset TMDB
-def ekstrak_nama(teks_json):
-    try:
-        daftar = ast.literal_eval(teks_json)
-        return [item["name"] for item in daftar]
-    except (ValueError, SyntaxError):
-        return []
+    # Uji coba mode 1: Input dari Dataset
+    hasil_ds = ai_model.rekomendasi_dari_dataset(
+        "The Dark Knight", top_n=3, terjemahkan=False
+    )
+    print("Uji Mode 1 (Input Dataset - 'The Dark Knight'):")
+    for item in hasil_ds["rekomendasi"]:
+        print(f"- {item['title']} ({item['skor_persen']}% mirip)")
 
-df["genre_list"] = df["genres"].apply(ekstrak_nama)
-df["keyword_list"] = df["keywords"].apply(ekstrak_nama)
+    # Uji coba mode 2: Input Teks Bebas
+    hasil_teks = ai_model.rekomendasi_dari_teks(
+        "space exploration wormhole astronaut", top_n=3, terjemahkan=False
+    )
+    print("\nUji Mode 2 (Input Teks Bebas - 'space exploration wormhole astronaut'):")
+    for item in hasil_teks["rekomendasi"]:
+        print(f"- {item['title']} ({item['skor_persen']}% mirip)")
 
-# Simpan format genre yang rapi untuk ditampilkan di web (contoh: "Action, Drama")
-df["genres_display"] = df["genre_list"].apply(
-    lambda x: ", ".join(x) if x else "Umum"
-)
 
-# 6. Menggabungkan fitur teks (Genre + Keywords + Sinopsis) menjadi kolom 'tags'
-df["tags"] = (
-    df["genre_list"].apply(lambda x: " ".join(x))
-    + " "
-    + df["keyword_list"].apply(lambda x: " ".join(x))
-    + " "
-    + df["overview"]
-).str.lower()
-
-# 7. Ekstraksi Fitur dengan TF-IDF
-print("Menghitung matriks TF-IDF...")
-tfidf = TfidfVectorizer(max_features=5000, stop_words="english")
-tfidf_matrix = tfidf.fit_transform(df["tags"])
-
-# 8. Menghitung Cosine Similarity (gunakan float32 agar ukuran file hemat)
-print("Menghitung Cosine Similarity...")
-similarity = cosine_similarity(tfidf_matrix).astype("float32")
-
-# 9. Menyimpan hasil bersih ke folder artifacts/
-os.makedirs("artifacts", exist_ok=True)
-df_final = df[
-    ["id", "title", "genres_display", "overview", "release_date", "vote_average"]
-]
-
-with open("artifacts/movies_clean.pkl", "wb") as f:
-    pickle.dump(df_final, f)
-
-with open("artifacts/cosine_sim.pkl", "wb") as f:
-    pickle.dump(similarity, f)
-
-print(f"Selesai! Total {len(df_final)} film berhasil diproses dan disimpan di folder artifacts/.")
-
-# 10. Uji coba cepat di terminal
-contoh_judul = "The Dark Knight"
-if contoh_judul in df_final["title"].values:
-    idx = df_final[df_final["title"] == contoh_judul].index[0]
-    skor = sorted(
-        list(enumerate(similarity[idx])), key=lambda x: x[1], reverse=True
-    )[1:6]
-    print(f"\nUji Rekomendasi untuk '{contoh_judul}':")
-    for i, nilai in skor:
-        print(f"- {df_final.iloc[i]['title']} (Kemiripan: {nilai * 100:.1f}%)")
+if __name__ == "__main__":
+    main()
