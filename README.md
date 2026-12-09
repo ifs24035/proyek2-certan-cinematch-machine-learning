@@ -1,5 +1,15 @@
 # 🎬 CineMatch — Sistem Rekomendasi Film
 
+## 👥 Identitas Kelompok
+
+| NIM | Nama Anggota |
+|---|---|
+| 11S24035 | Immanuel Parasian Lumbantobing |
+| 11S24013 | Rivaldi Adrian Siahaan |
+| 11S24045 | Thimoty Geraldino Sianipar |
+
+---
+
 **CineMatch** adalah aplikasi web sistem rekomendasi film berbasis *Machine Learning* dengan pendekatan **Content-Based Filtering**. Proyek ini dikembangkan menggunakan bahasa pemrograman **Python** dengan arsitektur berorientasi objek (**Class `CineMatchAI`**) dan antarmuka interaktif **Gradio** untuk memenuhi tugas **Proyek II — 10S3001 Kecerdasan Buatan (S1 Informatika, Institut Teknologi Del)**.
 
 ---
@@ -57,45 +67,59 @@ proyek2-certan-cinematch-machine-learning/
 ## 🚀 Cara Menjalankan & Menguji di Perangkat Lokal
 
 ### 1. Kloning Repositori & Masuk ke Direktori Proyek
+
 Buka terminal (Command Prompt / PowerShell / Terminal VS Code), lalu jalankan:
+
 ```bash
-git clone [https://github.com/ifs24035/proyek2-certan-cinematch-machine-learning.git](https://github.com/ifs24035/proyek2-certan-cinematch-machine-learning.git)
+git clone https://github.com/ifs24035/proyek2-certan-cinematch-machine-learning.git
 cd proyek2-certan-cinematch-machine-learning
 ```
+
 *(Apabila mengunduh dalam format `.zip`, ekstrak arsip terlebih dahulu lalu buka folder hasil ekstrak di terminal).*
 
 ### 2. Buat & Aktifkan Virtual Environment
+
 * **Windows Command Prompt (`cmd`):**
+
   ```cmd
   python -m venv venv
   venv\Scripts\activate.bat
   ```
+
 * **Windows PowerShell:**
+
   ```powershell
   python -m venv venv
   .\venv\Scripts\Activate.ps1
   ```
+
 * **macOS / Linux:**
+
   ```bash
   python3 -m venv venv
   source venv/bin/activate
   ```
 
 ### 3. Instal Pustaka yang Dibutuhkan
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 4. *(Opsional)* Bangun Ulang Artefak Model
+
 Seluruh file model (`.pkl`) sudah tersedia di dalam folder `artifacts/` sehingga aplikasi dapat langsung dijalankan. Jalankan perintah berikut hanya jika ingin melatih ulang model dari dataset mentah `data/tmdb_5000_movies.csv`:
+
 ```bash
 python build_model.py
 ```
 
 ### 5. Jalankan Aplikasi Web Gradio
+
 ```bash
 python app.py
 ```
+
 Setelah terminal menampilkan **`Running on local URL: http://127.0.0.1:7860`**, buka alamat **`http://127.0.0.1:7860`** di browser.
 
 ---
