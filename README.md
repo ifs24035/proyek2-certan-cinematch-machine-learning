@@ -66,6 +66,10 @@ proyek2-certan-cinematch-machine-learning/
 
 ## 🚀 Cara Menjalankan & Menguji di Perangkat Lokal
 
+### Prasyarat
+* Python **3.11 atau lebih baru** (cek dengan `python --version`)
+* Koneksi internet saat `pip install` dan untuk fitur terjemahan
+
 ### 1. Kloning Repositori & Masuk ke Direktori Proyek
 
 Buka terminal (Command Prompt / PowerShell / Terminal VS Code), lalu jalankan:

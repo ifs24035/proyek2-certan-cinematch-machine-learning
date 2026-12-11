@@ -208,8 +208,15 @@ def proses_rekomendasi_teks(teks_input: str, jumlah_hasil: int, terjemahkan: boo
         teks_bebas=teks_input, top_n=int(jumlah_hasil), terjemahkan=terjemahkan
     )
 
+    # Akuntabilitas: jangan tampilkan film yang skornya 0% (tidak ada kata yang cocok sama sekali),
+    # agar sistem tidak memberi hasil acak yang tampak meyakinkan.
+    hasil["rekomendasi"] = [
+        item for item in hasil["rekomendasi"] if item["skor_persen"] > 0
+    ]
+
     peringatan = ""
     if hasil["skor_tertinggi"] == 0:
+        hasil["rekomendasi"] = []
         peringatan = (
             "<div style='color:#FDE047 !important; font-size:13.5px !important; margin-top:8px !important;'>"
             "⚠️ Kata kunci terlalu spesifik dan tidak ditemukan dalam kamus 5.000 kata. Coba gunakan kata tema cerita yang lebih umum."
@@ -228,8 +235,13 @@ def proses_rekomendasi_teks(teks_input: str, jumlah_hasil: int, terjemahkan: boo
         </div>
         {peringatan}
     </div>
+    """
+
+    # Judul hasil hanya ditampilkan bila ada film yang relevan
+    if hasil["rekomendasi"]:
+        info_query += f"""
     <div class="not-prose" style="color:#FFFFFF !important; font-size:19px !important; font-weight:700 !important; margin:18px 0 14px 0 !important;">
-        ✨ Top {int(jumlah_hasil)} Film yang Paling Sesuai dengan Ceritamu
+        ✨ Top {len(hasil["rekomendasi"])} Film yang Paling Sesuai dengan Ceritamu
     </div>
     """
     return info_query + _buat_daftar_kartu_rekomendasi(hasil["rekomendasi"])
